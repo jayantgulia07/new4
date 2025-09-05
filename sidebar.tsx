@@ -1,17 +1,18 @@
 import { ChevronFirst, ChevronLast, MoreVertical } from "lucide-react";
 import logo from "../assets/logos.png";
 import logoi from "../assets/logo.png";
-import { useState, createContext, useContext } from "react";
+import { createContext, useContext } from "react";
 
 type SidebarProps = {
   children: React.ReactNode;
+  expanded: boolean;
+  setExpanded: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
 type SidebarItemProps = {
   icon: React.ReactNode;
   text: string;
   active?: boolean;
-  alert?: boolean;
 };
 
 type SidebarContextType = {
@@ -20,9 +21,7 @@ type SidebarContextType = {
 
 const SidebarContext = createContext<SidebarContextType | null>(null);
 
-export default function Sidebar({ children }: SidebarProps) {
-  const [expanded, setExpanded] = useState(true);
-
+export default function Sidebar({ children, expanded, setExpanded }: SidebarProps) {
   return (
     <aside className="h-screen">
       <nav className="h-full flex flex-col bg-white border-r shadow-sm">
@@ -84,7 +83,7 @@ export function SidebarItem({ icon, text, active }: SidebarItemProps) {
     >
       {icon}
       <span
-        className={`overflow-hidden transition-all ${
+        className={`overflow-hidden transition-all duration-300 ${
           expanded ? "w-52 ml-3" : "w-0"
         }`}
       >
